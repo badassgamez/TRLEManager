@@ -429,6 +429,8 @@ namespace TRLEManager
 
 			_virtualMap[tag] = setup.finalFunction;
 
+			(button.Content as TextBlock).Text = _virtualMap[tag];
+
 			if (setup.finalButton >= 0)
 				_gamepadMap[setup.finalButton] = tag;
 		}

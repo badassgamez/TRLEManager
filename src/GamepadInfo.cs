@@ -17,12 +17,32 @@ namespace TRLEManager
 	{
 		public string VendorName { get; set; }
 		public string ProductName { get; set; }
-		// public string SerialNumber { get; set; }
+		public string SerialNumber { get; set; }
 
 		
 		public override string ToString()
 		{
-			return $"{VendorName} - {ProductName}";
+			string info_str = string.Empty;
+			if (VendorName != string.Empty) 
+			{
+				info_str += $"{VendorName} - ";
+			}
+
+			if (ProductName != string.Empty)
+			{
+				info_str += $"{ProductName} - ";
+			}
+
+			if (SerialNumber != string.Empty)
+			{
+				info_str += $"{SerialNumber} - ";
+			}
+
+			if (info_str.Length > 3) {
+				info_str = info_str.Remove(info_str.Length - 3);
+			}
+
+			return info_str;
 		}
 
 		public string Serialize()
@@ -31,7 +51,7 @@ namespace TRLEManager
 
 			serialized.Append($"VendorName={VendorName}\n");
 			serialized.Append($"ProductName={ProductName}\n");
-			//serialized.Append($"SerialNumber={SerialNumber}\n");
+			serialized.Append($"SerialNumber={SerialNumber}\n");
 
 			return App.ToBase64(serialized.ToString());
 		}
@@ -41,7 +61,7 @@ namespace TRLEManager
 			return null != Gamepad.Devices.GetDevices().GetGamepads().FirstOrDefault(info => 
 				info.VendorName == VendorName
 				&& info.ProductName == ProductName
-				//&& info.SerialNumber == SerialNumber
+				&& info.SerialNumber == SerialNumber
 				);
 		}
 
@@ -63,7 +83,7 @@ namespace TRLEManager
 					return info;
 				}
 
-				string key; 
+				string key;
 				string val;
 				try
 				{
@@ -82,7 +102,7 @@ namespace TRLEManager
 				{
 					case "VendorName": info.VendorName = val; break;
 					case "ProductName": info.ProductName = val; break;
-					//case "SerialNumber": info.SerialNumber = val; break;
+					case "SerialNumber": info.SerialNumber = val; break;
 					default: break;
 				}
 
@@ -99,7 +119,7 @@ namespace TRLEManager
 				err.Data.Add("device count", devs.DeviceCount);
 				err.Data.Add("VendorName", VendorName);
 				err.Data.Add("ProductName", ProductName);
-				//err.Data.Add("SerialNumber", SerialNumber);
+				err.Data.Add("SerialNumber", SerialNumber);
 				throw err;
 			}
 
@@ -107,9 +127,9 @@ namespace TRLEManager
 			{
 				var dev = devs.GetInfo(i);
 
-				if (dev.VendorName == VendorName 
-					&& dev.ProductName == ProductName 
-					//&& dev.SerialNumber == SerialNumber
+				if (dev.VendorName == VendorName
+					&& dev.ProductName == ProductName
+					&& dev.SerialNumber == SerialNumber
 					)
 					return new Gamepad(i);
 			}

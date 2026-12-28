@@ -326,7 +326,7 @@ namespace TRLEManager
 				{
 					VendorName = GetDeviceManufacturerString(hIO),
 					ProductName = GetDeviceProductName(hIO),
-					// SerialNumber = GetDeviceSerialNumberString(hIO)
+					SerialNumber = GetDeviceSerialNumberString(hIO)
 				};
 			}
 			
@@ -634,8 +634,8 @@ namespace TRLEManager
 		[return: MarshalAs(UnmanagedType.Bool)]
 		private static extern bool HidD_GetProductString(IntPtr HidDeviceObject, IntPtr Buffer, int BufferLength);
 
-		//[DllImport("hid.dll", SetLastError = true)]
-		//public static extern bool HidD_GetSerialNumberString(IntPtr HidDeviceObject, IntPtr Buffer, int BufferLength);
+		[DllImport("hid.dll", SetLastError = true)]
+		public static extern bool HidD_GetSerialNumberString(IntPtr HidDeviceObject, IntPtr Buffer, int BufferLength);
 
 		[DllImport("hid.dll", SetLastError = true)]
 		private static extern uint HidP_GetUsageValue(ushort ReportType, ushort UsagePage, ushort LinkCollection, ushort Usage, out uint UsageValue, IntPtr PreparsedData, IntPtr Report, uint ReportLength);
@@ -954,7 +954,8 @@ namespace TRLEManager
 			try
 			{
 				if (!HidD_GetManufacturerString(hFile, buffer, bufferSize))
-					throw new Error("Unable to get device manufacturer string.", new Win32Exception(Marshal.GetLastWin32Error()));
+					return string.Empty;
+					//throw new Error("Unable to get device manufacturer string.", new Win32Exception(Marshal.GetLastWin32Error()));
 
 				result = Marshal.PtrToStringUni(buffer);
 			}
@@ -977,7 +978,8 @@ namespace TRLEManager
 			try
 			{
 				if (!HidD_GetProductString(hFile, buffer, bufferSize))
-					throw new Error("Unable to get device product string.", new Win32Exception(Marshal.GetLastWin32Error()));
+					return string.Empty;
+					//throw new Error("Unable to get device product string.", new Win32Exception(Marshal.GetLastWin32Error()));
 
 				result = Marshal.PtrToStringUni(buffer);
 			}
@@ -989,17 +991,18 @@ namespace TRLEManager
 			return result;
         }
 
-		//private static string GetDeviceSerialNumberString(IntPtr hFile)
-		//{
-		//	int bufferSize = 1024;
-		//	return WrapMarshalBuffer(bufferSize, buffer =>
-		//	{
-		//		if (!HidD_GetSerialNumberString(hFile, buffer, bufferSize))
-		//			throw new Error("Unable to get device serial number.", new Win32Exception(Marshal.GetLastWin32Error()));
+		private static string GetDeviceSerialNumberString(IntPtr hFile)
+		{
+			int bufferSize = 1024;
+			return WrapMarshalBuffer(bufferSize, buffer =>
+			{
+				if (!HidD_GetSerialNumberString(hFile, buffer, bufferSize))
+					return string.Empty;
+					//throw new Error("Unable to get device serial number.", new Win32Exception(Marshal.GetLastWin32Error()));
 
-		//		return Marshal.PtrToStringUni(buffer);
-		//	});
-		//}
+				return Marshal.PtrToStringUni(buffer);
+			});
+		}
 
 		private static string HidResultToErrorString(uint r)
 		{

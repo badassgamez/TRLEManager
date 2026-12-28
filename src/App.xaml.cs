@@ -285,7 +285,7 @@ namespace TRLEManager
 		public static void RunTRLE(TRLE trle)
 		{
 			if (_runningTRLE != null)
-				throw new Error($"A TRLE is already running");
+				throw new Error("A TRLE is already running");
 
 			_runningTRLE = new TRLERunner(trle);
             _runningTRLE.OnClosed += _runningTRLE_OnClosed;

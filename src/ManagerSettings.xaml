@@ -94,7 +94,7 @@
             <Button Tag="{x:Static local:VirtualGamepadButton.R2}" Click="Button_GamepadButton_Click" Name="Button_R2" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="230,0,0,0" Width="100" Height="40" FontSize="12" Padding="0">
                 <TextBlock TextWrapping="Wrap" TextAlignment="Center">R2</TextBlock>
             </Button>
-            <Button Tag="{x:Static local:VirtualGamepadButton.R2}" Click="Button_GamepadButton_Click" Name="Button_R1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="230,40,0,0" Width="100" Height="40" FontSize="12" Padding="0">
+            <Button Tag="{x:Static local:VirtualGamepadButton.R1}" Click="Button_GamepadButton_Click" Name="Button_R1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="230,40,0,0" Width="100" Height="40" FontSize="12" Padding="0">
                 <TextBlock TextWrapping="Wrap" TextAlignment="Center">R1</TextBlock>
             </Button>
             <Button Tag="{x:Static local:VirtualGamepadButton.Y}" Click="Button_GamepadButton_Click" Name="Button_Y" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="260,80,0,0" Width="40" Height="40" FontSize="12" Padding="0">
